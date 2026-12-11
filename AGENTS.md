@@ -10,7 +10,7 @@
 
 - **Author:** Nigh (HelloWorks)
 - **License:** MIT
-- **Current Version:** `1.2.0` (defined in `meta.ahk`)
+- **Current Version:** `1.2.1` (defined in `meta.ahk`)
 - **Repository:** https://github.com/Nigh/ahko
 
 ---
@@ -163,7 +163,7 @@ Pushing a tag matching `v*` (e.g., `v1.0.3`) triggers the GitHub Actions workflo
 
 1. Checks out the repo with submodules (for `ahk-compile-toolset`) with full history (`fetch-depth: 0`)
 2. **Auto-injects version and update_log** into `meta.ahk` via PowerShell: extracts version from tag name (e.g., `v1.0.3` → `1.0.3`) and generates `update_log` from `git log` between previous and current tags
-3. Builds via `./ahk-compile-toolset/AutoHotkey64.exe ./distribution.ahk` with `CI=true` environment variable
+3. Builds with PowerShell `Start-Process -Wait`, checks process exit code, and validates both release artifacts
 4. Creates a GitHub Release with `dist/ahko.zip` and `dist/version.txt`
 5. Auto-generates release notes from commits between tags
 
@@ -186,7 +186,7 @@ Pushing a tag matching `v*` (e.g., `v1.0.3`) triggers the GitHub Actions workflo
 - **Main branch:** `ahk` (active development)
 - **Feature branch:** `feat/xaml-setup-gui` (ahk-xaml setup UI)
 - **Other branches:** `main`, `rust` (Tauri rewrite), `web-gui`
-- **Tags:** `v0.0.1` through `v1.2.0`
+- **Tags:** `v0.0.1` through `v1.2.1`
 - **Submodule:** `ahk-compile-toolset` from `https://github.com/Nigh/ahk-compile-toolset`
 - **Vendored UI framework:** `lib/ahk-xaml/` from `https://github.com/owhs/ahk-xaml`
 

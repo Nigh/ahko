@@ -1,6 +1,6 @@
 FileEncoding("UTF-8")
 appName := "ahko"
-version := "1.2.0"
+version := "1.2.1"
 versionFilename := "version.txt"
 ahkFilename := "app.ahk"
 binaryFilename := "ahko.exe"
@@ -8,10 +8,12 @@ downloadFilename := "ahko.zip"
 downloadUrl := "/Nigh/ahko/releases/latest/download/"
 update_log := "
 (
-* feat: skip auto-update when running in non-compiled mode by @Nigh in https://github.com/Nigh/ahko/pull/27
-* fix: compiled build and misfire detection by @Nigh in https://github.com/Nigh/ahko/pull/28
-* fix: compiled build and misfire detection by @Nigh in https://github.com/Nigh/ahko/pull/29
-* fix: CI build hangs on GUI dialogs by @Nigh in https://github.com/Nigh/ahko/pull/30
-* fix: setup window improvements and docs update by @Nigh in https://github.com/Nigh/ahko/pull/31
-* feat: CI mode, setup improvements, docs update by @Nigh in https://github.com/Nigh/ahko/pull/32
+* Merge pull request #36 from Nigh/chore/sync-meta-v1.2.0
+* chore: sync metadata with v1.2.0 release
+* Merge pull request #35 from Nigh/fix/secondary-monitor-click
+* chore: ignore runtime artifacts and untrack .kilo
+* fix: correct secondary-monitor mouse hit-testing
+* fix: guard all MsgBox/ToolTip calls for CI compatibility
+* fix: mouse misfire detection callback not firing
+* fix: replace misfire mouse polling with WH_MOUSE_LL press-edge hook
 )"
