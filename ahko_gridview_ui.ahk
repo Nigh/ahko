@@ -154,6 +154,7 @@ class ahko_gridview_class
 			g.isHide := False
 			g.Show(this.gui_showat() " NA")
 		}
+		g.callback := Map()
 		g.btnCall := []
 		g.isHide := True
 		g.uShow := uShow
@@ -404,13 +405,16 @@ class ahko_gridview_class
 			"UInt", 0, "Ptr")
 	}
 	_mouseHookCallback(nCode, wParam, lParam) {
+		static mousePoint := Buffer(8)
 		if (nCode >= 0 && this._isAnyVisible()) {
 			if (wParam = 0x0201 || wParam = 0x0204) {
-				x := NumGet(lParam, 0, "Int")
-				y := NumGet(lParam, 4, "Int")
-				targetHwnd := DllCall("WindowFromPoint", "Int64", (y << 32) | (x & 0xFFFFFFFF), "Ptr")
-				if (!this._isAhkoHwnd(targetHwnd))
-					this._hideAll()
+				if (DllCall("GetCursorPos", "Ptr", mousePoint)) {
+					x := NumGet(mousePoint, 0, "Int")
+					y := NumGet(mousePoint, 4, "Int")
+					targetHwnd := DllCall("WindowFromPoint", "Int64", (y << 32) | (x & 0xFFFFFFFF), "Ptr")
+					if (!this._isAhkoHwnd(targetHwnd))
+						SetTimer(() => this._hideAll(), -1)
+				}
 			}
 		}
 		hook := this._mouseHook ? this._mouseHook : 0
