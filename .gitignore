@@ -20,3 +20,7 @@ dist/
 *.ini
 !themes.ini
 compile_prop.ahk
+/.kilo/
+ahk_runtime_err*
+ahk2exe_err*
+ahk2exe_out*
