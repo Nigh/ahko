@@ -32,7 +32,20 @@ jobs:
           Set-Content meta.ahk -Value $content -NoNewline
 
       - name: Build
-        run: ./ahk-compile-toolset/AutoHotkey64.exe ./distribution.ahk
+        shell: pwsh
+        run: |
+          $runtime = Join-Path $PWD.Path "ahk-compile-toolset/AutoHotkey64.exe"
+          $script = Join-Path $PWD.Path "distribution.ahk"
+          $process = Start-Process -FilePath $runtime -ArgumentList ('/ErrorStdOut "' + $script + '"') -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "distribution.ahk failed with exit code $($process.ExitCode)"
+          }
+          foreach ($path in @("dist/ahko.zip", "dist/version.txt")) {
+            if (-not (Test-Path -Path $path -PathType Leaf)) {
+              throw "Missing release artifact: $path"
+            }
+          }
+          Get-ChildItem dist
         env:
           CI: "true"
 
